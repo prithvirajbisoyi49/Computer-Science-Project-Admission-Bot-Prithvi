@@ -1,0 +1,58 @@
+-- Run this file once in MySQL:   source setup_database.sql;
+
+CREATE DATABASE IF NOT EXISTS admission_bot;
+USE admission_bot;
+
+CREATE TABLE IF NOT EXISTS classes (
+    class_id        INT PRIMARY KEY AUTO_INCREMENT,
+    class_name      VARCHAR(10) NOT NULL UNIQUE,
+    seats_available INT NOT NULL,
+    annual_fee      DECIMAL(10,2) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS faq (
+    faq_id   INT PRIMARY KEY AUTO_INCREMENT,
+    keywords VARCHAR(255) NOT NULL,   -- lowercase, comma separated, no spaces
+    answer   TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS applications (
+    app_id        INT PRIMARY KEY AUTO_INCREMENT,
+    student_name  VARCHAR(50) NOT NULL,
+    dob           DATE NOT NULL,
+    parent_name   VARCHAR(50) NOT NULL,
+    phone         CHAR(10) NOT NULL,
+    email         VARCHAR(80) NOT NULL,
+    class_applied VARCHAR(10) NOT NULL,
+    status        VARCHAR(10) NOT NULL DEFAULT 'Pending',
+    applied_on    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS chat_log (
+    log_id    INT PRIMARY KEY AUTO_INCREMENT,
+    user_msg  VARCHAR(255),
+    bot_reply VARCHAR(255),
+    logged_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ---------------- sample data (edit as per your school) ----------------
+INSERT INTO classes (class_name, seats_available, annual_fee) VALUES
+    ('Nursery', 40, 45000.00),
+    ('LKG',     35, 46000.00),
+    ('UKG',     35, 47000.00),
+    ('I',       30, 52000.00),
+    ('V',       20, 58000.00),
+    ('IX',      15, 66000.00),
+    ('XI',      25, 72000.00);
+
+INSERT INTO faq (keywords, answer) VALUES
+    ('documents,document,certificate,certificates,papers,required',
+     'Required documents: birth certificate, previous report card or transfer certificate, Aadhaar card copy, 4 passport size photos and parents ID proof.'),
+    ('age,eligibility,old,minimum',
+     'Age criteria: Nursery 3+ years, LKG 4+ years, UKG 5+ years and Class I 6+ years as on 31 March of the session.'),
+    ('date,dates,last,deadline,session,start,begin',
+     'Admission forms are available from 1 January to 31 March. The new session begins in April.'),
+    ('contact,phone,email,address,reach,call',
+     'You can contact the school office on 011-00000000 or write to admissions@yourschool.edu (Mon-Sat, 9 AM to 2 PM).'),
+    ('scholarship,scholarships,concession,discount',
+     'Scholarships are available for meritorious students and for siblings. Please contact the school office for details.');
